@@ -1,0 +1,48 @@
+{
+ "name": "Sahan Talks",
+ "short_name": "Sahan Talks",
+ "description": "Münazara, tartışma ve meclis simülasyonu topluluğu",
+ "lang": "tr",
+ "dir": "ltr",
+ "start_url": "./#panel",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#FF6B35",
+ "theme_color": "#0052CC",
+ "categories": [
+  "education",
+  "social"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Etkinlikler",
+   "url": "./#panel"
+  },
+  {
+   "name": "Üye ol",
+   "url": "./#panel"
+  }
+ ]
+}
