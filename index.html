@@ -222,6 +222,17 @@ form.u .tel input:focus{outline:0}
   nav{gap:8px}nav a.pill{padding:8px 13px;font-size:14px}nav a.pill.o{padding:6px 12px}
   .join{border-radius:30px 30px 0 0}
 }
+
+/* Basma efekti (mikro etkileşim): dokununca küçülür, bırakınca yaylanarak döner */
+.btn,.chip,.pill,.tier,.ecard[data-join],.lnk,nav a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,.chip,.pill,.lnk,.tier{transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease,background .15s,color .15s,border-color .15s,opacity .15s}
+.btn:hover,.pill:hover,.chip:hover{box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.btn:active,.pill:active,.chip:active,.lnk:active{transform:scale(.94) translateY(1px);box-shadow:0 1px 3px rgba(0,0,0,.18);transition-duration:.06s}
+.tier:active{transform:scale(.97) translateY(0);transition-duration:.06s}
+.btn:focus-visible,.chip:focus-visible,.pill:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.btn.soon:active{transform:none;box-shadow:none}
+@media (hover:none){.btn:hover,.pill:hover,.chip:hover{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.btn,.chip,.pill,.lnk,.tier{transition:none}.btn:active,.pill:active,.chip:active,.lnk:active,.tier:active{transform:none}}
 </style>
 </head>
 <body>
