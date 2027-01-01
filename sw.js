@@ -1,5 +1,5 @@
 /* Sahan Talks servis çalışanı: sayfa önce ağdan, bağlantı yoksa kayıtlı sürümden (sayaç çevrimdışı da açılır). */
-const V = "sahan-talks-v13";
+const V = "sahan-talks-v14";
 const KABUK = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "logo.png"];
 const DIS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
 self.addEventListener("install", (e) => {
