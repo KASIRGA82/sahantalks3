@@ -399,6 +399,33 @@ html.in header nav [data-signup]{display:none!important}
 /* Giriş yapanlardan kayıt/ücret/üyelik alanlarını kaldır */
 html.in #onkayit,html.in #ucret,html.in #uyelik,html.in [data-signup],html.in nav a[href="#onkayit"],html.in nav a[href="#ucret"],html.in .tabbar a[data-tab="onkayit"]{display:none!important}
 html.in .t-out,html.in .ico-out,html:not(.in) .t-in,html:not(.in) .ico-in{display:none}
+
+/* Giriş/üyelik: hatalı alan kırmızı çerçeve, ekran titremesi */
+form.u input.err,form.u select.err,form.u .tel.err{border-color:#e03131!important;box-shadow:0 0 0 3px rgba(224,49,49,.18)}
+form.u label.chk.err{outline:2px solid #e03131;outline-offset:4px;border-radius:10px}
+.status.bad{border-color:#e03131;color:#b42318}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97) both}
+/* Giriş başarılı: yeşil daire, tik, logo */
+.okanim{position:fixed;inset:0;z-index:300;background:#fff;display:grid;place-items:center;opacity:0;visibility:hidden}
+.okanim.on{opacity:1;visibility:visible;transition:opacity .2s ease}
+.okanim.on.out{opacity:0;transition:opacity .4s ease}
+.ok-svg{width:min(42vw,190px);height:auto;overflow:visible}
+.ok-c{fill:#22c55e;transform-box:fill-box;transform-origin:center}
+.ok-r{fill:none;stroke:#22c55e;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.ok-t{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;transform-box:fill-box;transform-origin:center}
+.ok-l{opacity:0;transform-box:fill-box;transform-origin:center}
+.okanim.on .ok-c{animation:okpop .5s cubic-bezier(.34,1.56,.64,1) both,okblue .45s ease 1.55s forwards}
+.okanim.on .ok-r{animation:okring .9s ease-out .85s both}
+.okanim.on .ok-t{animation:okdraw .45s ease-out .45s forwards,okgone .3s ease 1.5s forwards}
+.okanim.on .ok-l{animation:oklogo .6s cubic-bezier(.34,1.56,.64,1) 1.65s forwards}
+@keyframes okpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes okdraw{to{stroke-dashoffset:0}}
+@keyframes okring{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+@keyframes okgone{to{opacity:0;transform:scale(.5)}}
+@keyframes okblue{to{fill:#0052CC}}
+@keyframes oklogo{from{opacity:0;transform:scale(.4) rotate(-14deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}.okanim.on .ok-c,.okanim.on .ok-r,.okanim.on .ok-t,.okanim.on .ok-l{animation:none}.okanim.on .ok-t{stroke-dashoffset:0}.okanim.on .ok-r{display:none}}
 </style>
 </head>
 <body>
@@ -565,13 +592,13 @@ html.in .t-out,html.in .ico-out,html:not(.in) .t-in,html:not(.in) .ico-in{displa
   <div id="auth" class="authbox">
     <h2 class="t" id="atitle">Giriş yap</h2>
     <p class="intro" id="aintro" style="margin-bottom:22px">Etkinliklere başvurmak ve panelini görmek için giriş yap.</p>
-    <form class="u" id="lform">
+    <form class="u" id="lform" novalidate>
       <label>E-posta<input name="email" type="email" required autocomplete="email"></label>
       <label>Şifre<input name="password" type="password" required autocomplete="current-password"></label>
       <button class="btn main" type="submit">Giriş yap</button>
       <p class="swap">Hesabın yok mu? <a href="#panel" id="toS">Üye ol</a></p>
     </form>
-    <form class="u" id="sform" hidden>
+    <form class="u" id="sform" hidden novalidate>
       <label>Ad soyad<input name="full_name" required autocomplete="name"></label>
       <label>E-posta<input name="email" type="email" required autocomplete="email"></label>
       <label>Telefon<span class="tel"><span class="pre"><svg viewBox="0 0 30 20" width="24" height="16" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#E30A17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.4" cy="10" r="4" fill="#E30A17"/><polygon points="14.90,10.00 16.71,9.35 16.77,7.43 17.94,8.95 19.78,8.41 18.70,10.00 19.78,11.59 17.94,11.05 16.77,12.57 16.71,10.65" fill="#fff"/></svg> +90</span><input data-phone name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="5__ ___ ____" maxlength="12" pattern="5[0-9]{2} [0-9]{3} [0-9]{4}" title="Geçerli bir cep telefonu numarası gir (5XX XXX XXXX)" required></span></label>
@@ -708,6 +735,7 @@ html.in .t-out,html.in .ico-out,html:not(.in) .t-in,html:not(.in) .ico-in{displa
 </div></div>
 
 <footer><div class="wrap"><span>© 2026 Sahan Talks</span><span class="fl"><a href="#sayac">Münazara sayacı</a><a href="#kvkk">KVKK Aydınlatma Metni</a><a href="#gizlilik">Gizlilik Politikası</a><a href="#" data-getapp>Uygulamayı indir</a></span><span>Fikirler karşılaşsın, insanlar anlaşsın.</span></div></footer>
+<div id="okAnim" class="okanim" aria-hidden="true"><svg class="ok-svg" viewBox="0 0 120 120"><circle class="ok-r" cx="60" cy="60" r="54"/><circle class="ok-c" cx="60" cy="60" r="54"/><path class="ok-t" d="M36 62 L53 79 L86 43"/><g class="ok-l"><path fill="#fff" transform="translate(60 60) scale(.0202) translate(-1384 -1280)" d="M 906.5 283.38 C 919.167 283.378 931.833 283.397 944.5 283.44 C 1070.67 283.862 1196.84 283.137 1323 283.512 C 1473.33 283.959 1623.67 283.092 1774 283.436 C 1853.99 283.619 1934.01 283.013 2014 283.633 C 2072.66 284.088 2131.35 282.991 2190 283.769 C 2229.49 284.293 2272.4 284.298 2305.45 309.132 C 2339.27 334.552 2340.08 362.575 2340.43 402 C 2340.69 430.81 2340.6 459.691 2340.03 488.5 C 2339.29 525.515 2340.12 562.505 2339.46 599.501 C 2339.25 611.466 2339.1 623.433 2334.19 634.548 C 2312.93 682.682 2264.39 678.534 2219.5 677.797 C 2182.98 677.198 2146.51 678.079 2110 677.887 C 2070.81 677.68 2031.68 678.364 1992.5 678.519 C 1914.02 678.829 1835.48 678.996 1757 678.591 C 1756.99 678.591 1746.51 678.521 1746.5 678.521 C 1703.17 678.151 1646.88 675.792 1602 677.886 C 1572.55 679.26 1567.5 691.083 1567.02 718.999 C 1566.47 750.825 1567.5 782.672 1567.47 814.5 C 1567.41 880.832 1567.18 947.167 1567.12 1013.5 C 1567.07 1064.16 1568.07 1114.84 1567.64 1165.5 C 1567.44 1189 1568.35 1212.52 1568.03 1236 C 1567.97 1240.33 1567.82 1244.67 1567.55 1249 C 1565.67 1279.17 1557.93 1288.26 1527.5 1288.72 C 1527.49 1288.72 1523.01 1288.77 1523 1288.77 C 1481.18 1289 1439.33 1288.71 1397.5 1288.74 C 1349.2 1288.77 1300.8 1289.36 1252.5 1288.76 C 1244.08 1288.66 1233.35 1288.71 1225.54 1284.9 C 1205.81 1275.25 1208.25 1250.16 1208.32 1232 C 1208.72 1133.83 1208.66 1035.67 1208.75 937.5 C 1208.81 869.359 1209.58 801.126 1208.45 733 C 1208.28 722.38 1208.5 701.474 1204.69 691.581 C 1198.65 675.909 1171.46 677.935 1158.5 677.719 C 1150.67 677.588 1142.83 677.609 1135 677.668 C 1058.16 678.248 981.35 678.914 904.5 678.38 C 857.782 678.056 811.228 677.855 764.5 678.598 C 751.727 678.802 736.049 677.82 724.006 683.267 C 704.073 692.283 700.181 708.243 700.429 728.5 C 701.21 792.202 716.536 823.811 759.053 870.474 C 824.268 942.048 939.382 992.272 1033.5 1008.67 C 1051.94 1011.88 1070.56 1014.02 1089 1017.23 C 1093.11 1017.95 1097.14 1018.76 1100.95 1020.52 C 1109.97 1024.68 1108.91 1039.75 1109.07 1048 C 1109.71 1080.66 1108.32 1113.33 1108.7 1146 C 1109.16 1185.17 1108.5 1224.35 1109.3 1263.5 C 1109.86 1290.65 1109.7 1321.73 1124.79 1345.57 C 1151.95 1388.48 1198.41 1390.46 1244 1390.52 C 1316.66 1390.61 1389.34 1390.53 1462 1390.47 C 1509.81 1390.43 1557.69 1390.79 1605.5 1390.14 C 1617.87 1389.97 1632.03 1390.82 1643 1383.99 C 1662.54 1371.81 1665.34 1351.15 1665.76 1330 C 1665.76 1329.99 1665.81 1326.01 1665.81 1326 C 1666.33 1265.34 1665.82 1204.66 1665.91 1144 C 1665.98 1102.35 1665.28 1060.64 1665.97 1019 C 1666.02 1015.83 1666.11 1012.66 1666.28 1009.5 C 1667.29 991.617 1668.6 983.044 1688 982.083 C 1721.52 980.423 1765.15 984.091 1796 986.813 C 1873.37 993.642 1956.93 1008.32 2028.45 1033.25 C 2058.94 1043.87 2089.35 1054.99 2118.09 1069.7 C 2206.04 1114.72 2286.52 1175.13 2346.42 1254.33 C 2361.12 1273.76 2374.46 1294.18 2387.1 1315 C 2410.4 1353.39 2426.76 1391.84 2441.49 1434.02 C 2460.76 1489.22 2469.19 1547.32 2473.07 1605.5 C 2478.89 1692.92 2468.17 1786.19 2436.67 1868.42 C 2423.54 1902.71 2406.66 1940.18 2386.81 1970.97 C 2356.92 2017.34 2321.89 2060.5 2281.55 2098.14 C 2263.89 2114.61 2244.84 2129.22 2225.28 2143.34 C 2160.64 2190 2086.72 2222.54 2009.49 2241.75 C 1962.3 2253.49 1918.1 2260 1869.5 2261.82 C 1840.18 2262.92 1810.84 2263.37 1781.5 2263.38 C 1607 2263.45 1432.5 2263.47 1258 2263.26 C 1174.34 2263.16 1090.66 2263.62 1007 2263.14 C 963.17 2262.89 919.316 2263.77 875.5 2263.15 C 875.493 2263.15 868.008 2263.02 868 2263.02 C 770.266 2261.12 686.323 2241 598.091 2197.7 C 543.078 2170.71 476.192 2122.77 436.526 2075.95 C 430.342 2068.65 424.266 2061.26 418.281 2053.79 C 365.751 1988.27 330.3 1910.09 313.413 1827.94 C 300.994 1767.53 298.957 1714.25 299.046 1652.5 C 299.072 1634.31 297.705 1597.48 302.979 1579.5 C 312.481 1547.13 339.33 1549.54 368 1549.54 C 413.469 1549.54 459.036 1548.86 504.5 1549.54 C 523.056 1549.81 530.825 1552.23 544.04 1567.48 C 553.101 1577.93 561.503 1588.95 570.673 1599.31 C 653.45 1692.83 773.133 1757.01 894.508 1783.72 C 940.513 1793.84 978.702 1794.98 1026 1795.12 C 1128.82 1795.43 1231.68 1795.29 1334.5 1795.01 C 1471.82 1794.64 1609.18 1796.1 1746.5 1794.65 C 1754.67 1794.57 1762.83 1794.39 1771 1794.11 C 1820.48 1792.43 1869.37 1780.05 1900.63 1738.67 C 1928.09 1702.32 1927.27 1644.18 1903.01 1606.47 C 1843.03 1513.25 1696.27 1490.69 1594 1486.78 C 1576.01 1486.09 1558 1485.67 1540 1485.42 C 1539.99 1485.42 1531.01 1485.32 1531 1485.32 C 1403.85 1484.26 1276.66 1485.13 1149.5 1485.14 C 1080.02 1485.14 1010.47 1485.83 941 1485.02 C 917.143 1484.74 893.31 1483.41 869.5 1481.88 C 780.17 1476.15 679.247 1445.48 601.006 1401.8 C 570.298 1384.65 537.038 1362.81 509.202 1341.72 C 431.821 1283.09 371.709 1203.04 331.75 1114.57 C 316.068 1079.84 303.109 1041.77 295.195 1004.5 C 273.808 903.778 275.818 787.899 306.522 689.137 C 332.878 604.36 375.001 533.594 434.594 468.292 C 476.568 422.298 541.974 372.89 598.266 345.556 C 656.855 317.106 719.251 295.136 784.001 288.094 C 824.645 283.674 865.617 283.388 906.5 283.38 z"/></g></svg></div>
 <nav class="tabbar" aria-label="Uygulama menüsü">
   <a href="#top" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Ana sayfa</a>
   <a href="#neler" data-tab="neler"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Etkinlikler</a>
@@ -760,29 +788,78 @@ html.in .t-out,html.in .ico-out,html:not(.in) .t-in,html:not(.in) .ico-in{displa
   function stl(s){return {beklemede:"Başvuru alındı, ödeme bekleniyor",odendi:"Onaylandı",iptal:"İptal edildi"}[s]||s}
   function fee(e){return S.p&&S.p.member_paid?e.fee_member:e.fee_guest}
   function flash(t,ok){var f=$("flash");f.textContent=t||"";f.hidden=!t;f.className="status"+(ok?" ok":"");if(t)f.scrollIntoView({block:"nearest"});}
-  function amsg(t,ok){var m=$("amsg");m.textContent=t||"";m.hidden=!t;m.className="status"+(ok?" ok":"");}
-  function swap(s){$("lform").hidden=s;$("sform").hidden=!s;$("atitle").textContent=s?"Üye ol":"Giriş yap";$("aintro").textContent=s?"Birkaç bilgiyle üye ol, etkinliklere başvurmaya başla.":"Etkinliklere başvurmak ve panelini görmek için giriş yap.";amsg("");}
+  function amsg(t,ok,bad){var m=$("amsg");m.textContent=t||"";m.hidden=!t;m.className="status"+(ok?" ok":"")+(bad?" bad":"");}
+  function swap(s){$("lform").hidden=s;$("sform").hidden=!s;$("atitle").textContent=s?"Üye ol":"Giriş yap";unmark($("lform"));unmark($("sform"));$("aintro").textContent=s?"Birkaç bilgiyle üye ol, etkinliklere başvurmaya başla.":"Etkinliklere başvurmak ve panelini görmek için giriş yap.";amsg("");}
   $("toS").onclick=function(e){e.preventDefault();swap(true)};
   $("toL").onclick=function(e){e.preventDefault();swap(false)};
   $("navLogin").addEventListener("click",function(){if(!S.user)swap(false);window.scrollTo(0,0);});
   document.querySelectorAll("[data-signup]").forEach(function(a){a.addEventListener("click",function(){swap(true);});});
   document.querySelectorAll(".tier").forEach(function(c){c.addEventListener("click",function(){$("sform").elements["tier"].value=c.dataset.tur;swap(true);location.hash="#panel";});});
+  var MAILS=["gmail.com","googlemail.com","yahoo.com","yahoo.com.tr","ymail.com","outlook.com","outlook.com.tr","hotmail.com","hotmail.com.tr","live.com","msn.com","icloud.com","me.com","mac.com","yandex.com","yandex.com.tr","yandex.ru","proton.me","protonmail.com","pm.me","mynet.com"];
+  var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function mailOk(m){var d=(String(m).split("@")[1]||"").toLowerCase();return MAILS.indexOf(d)>=0||/\.edu\.tr$/.test(d)||/\.edu$/.test(d)}
+  function cont(el){return el.closest(".tel")||(el.type==="checkbox"?el.closest("label"):el)}
+  function mark(el){cont(el).classList.add("err")}
+  function unmark(f){if(!f)return;Array.prototype.forEach.call(f.querySelectorAll(".err"),function(x){x.classList.remove("err")})}
+  function shake(){var a=$("auth");a.classList.remove("shake");void a.offsetWidth;a.classList.add("shake");try{if(navigator.vibrate)navigator.vibrate(90)}catch(e){}}
+  function fail(els,msg){els.forEach(mark);shake();amsg(msg||"",false,!!msg);var f=els[0];if(f&&f.tagName==="INPUT"&&f.type!=="checkbox"){try{f.focus()}catch(e){}}}
+  ["lform","sform"].forEach(function(id){var f=$(id);function clr(e){cont(e.target).classList.remove("err")}f.addEventListener("input",clr);f.addEventListener("change",clr)});
+  /* giriş başarılı animasyonu: yeşil daire ve tik, sonra logo, sonra panel */
+  function okShow(){var o=$("okAnim");o.classList.remove("on","out");void o.offsetWidth;o.classList.add("on");return Date.now()}
+  async function okFlow(){
+    var t0=okShow(),min=matchMedia("(prefers-reduced-motion:reduce)").matches?900:2500;
+    await new Promise(function(r){setTimeout(r,80)});
+    try{await Promise.race([S.loading||Promise.resolve(),new Promise(function(r){setTimeout(r,6000)})])}catch(e){}
+    var left=min-(Date.now()-t0);if(left>0)await new Promise(function(r){setTimeout(r,left)});
+    var o=$("okAnim");o.classList.add("out");setTimeout(function(){o.classList.remove("on","out")},450);
+  }
   $("lform").onsubmit=async function(e){
-    e.preventDefault();var d=new FormData(this);amsg("");
-    var r=await sb.auth.signInWithPassword({email:d.get("email"),password:d.get("password")});
-    if(r.error)amsg("Giriş yapılamadı. E-posta ya da şifre hatalı olabilir, ya da e-postanı henüz onaylamamış olabilirsin.");
+    e.preventDefault();var f=this,em=f.elements.email,pw=f.elements.password,v=em.value.trim(),bads=[];unmark(f);amsg("");
+    if(!EMAIL_RE.test(v))bads.push(em);
+    if(!pw.value)bads.push(pw);
+    if(bads.length){fail(bads);return;}
+    var btn=f.querySelector("button[type=submit]");btn.disabled=true;
+    var r=await sb.auth.signInWithPassword({email:v,password:pw.value});
+    btn.disabled=false;
+    if(r.error){
+      var c=r.error.code||"",m=String(r.error.message||"");
+      if(c==="email_not_confirmed"||/not confirmed/i.test(m))fail([em],"E-postanı henüz onaylamadın. Gelen kutundaki bağlantıya tıkla.");
+      else if(c==="invalid_credentials"||/invalid login/i.test(m))fail([em,pw],"Yanlış şifre veya e-posta.");
+      else if(r.error.status===429||/rate limit/i.test(c+m))fail([],"Çok fazla deneme yaptın. Biraz bekleyip tekrar dene.");
+      else fail([],"Giriş yapılamadı. Biraz sonra tekrar dene.");
+      return;
+    }
+    await okFlow();
   };
   $("sform").onsubmit=async function(e){
-    e.preventDefault();var d=new FormData(this);amsg("");
-    if(!/^5\d{2} \d{3} \d{4}$/.test(d.get("phone")||"")){amsg("Geçerli bir cep telefonu numarası gir (5XX XXX XXXX).");return;}
-    var r=await sb.auth.signUp({email:d.get("email"),password:d.get("password"),options:{data:{full_name:d.get("full_name"),phone:"+90 "+d.get("phone"),city:d.get("city"),interest:d.get("interest"),tier:d.get("tier"),kvkk_accepted_at:new Date().toISOString(),marketing_consent:d.get("duyuru")==="on"}}});
-    if(r.error){amsg("Kayıt yapılamadı: "+r.error.message);return;}
+    e.preventDefault();var f=this,el=f.elements,d=new FormData(f),bads=[],msg="";unmark(f);amsg("");
+    var mail=String(d.get("email")||"").trim();
+    if(String(d.get("full_name")||"").trim().length<2)bads.push(el.full_name);
+    if(!EMAIL_RE.test(mail))bads.push(el.email);
+    else if(!mailOk(mail)){bads.push(el.email);msg="Geçersiz e-posta.";}
+    if(!/^5\d{2} \d{3} \d{4}$/.test(d.get("phone")||""))bads.push(el.phone);
+    if(String(d.get("password")||"").length<6)bads.push(el.password);
+    if(!el.kvkk.checked)bads.push(el.kvkk);
+    if(bads.length){fail(bads,msg);return;}
+    var btn=f.querySelector("button[type=submit]");btn.disabled=true;
+    var r=await sb.auth.signUp({email:mail,password:d.get("password"),options:{data:{full_name:String(d.get("full_name")).trim(),phone:"+90 "+d.get("phone"),city:d.get("city"),interest:d.get("interest"),tier:d.get("tier"),kvkk_accepted_at:new Date().toISOString(),marketing_consent:d.get("duyuru")==="on"}}});
+    btn.disabled=false;
+    if(r.error){
+      var m=String(r.error.message||""),c=r.error.code||"";
+      if(c==="user_already_exists"||/already registered/i.test(m))fail([el.email],"Bu e-posta ile zaten bir hesap var.");
+      else if(/database error saving new user/i.test(m)||c==="email_address_invalid"||/email.*invalid|invalid.*email/i.test(m))fail([el.email],"Geçersiz e-posta.");
+      else if(c==="weak_password"||/password/i.test(m))fail([el.password],"Şifre yeterince güçlü değil.");
+      else fail([],"Kayıt yapılamadı. Bilgileri kontrol edip tekrar dene.");
+      return;
+    }
+    if(r.data&&r.data.user&&r.data.user.identities&&r.data.user.identities.length===0){fail([el.email],"Bu e-posta ile zaten bir hesap var.");return;}
     if(!r.data.session){swap(false);amsg("Kaydın alındı. E-postana gelen onay bağlantısına tıkla, sonra buradan giriş yap.",true);}
+    else await okFlow();
   };
   $("out").onclick=function(){sb.auth.signOut();};
   sb.auth.onAuthStateChange(function(ev,s){
     S.user=s?s.user:null;
-    setTimeout(function(){if(S.user){load();}else{S.p=null;draw();}},0);
+    setTimeout(function(){if(S.user){S.loading=load();S.loading.catch(function(){});}else{S.p=null;draw();}},0);
   });
   async function load(){
     var u=S.user.id;
