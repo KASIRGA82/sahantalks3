@@ -1,5 +1,5 @@
 /* Sahan Talks servis çalışanı: sayfa anında kayıtlı sürümden açılır, arkada yenilenir; yeni sürüm varsa sayfaya haber verir. */
-const V = "sahan-talks-v15";
+const V = "sahan-talks-v16";
 const KABUK = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "logo.png",
   "fonts/archivo-black-ext.woff2", "fonts/archivo-black-latin.woff2", "fonts/archivo-ext.woff2", "fonts/archivo-latin.woff2"];
 const DIS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
